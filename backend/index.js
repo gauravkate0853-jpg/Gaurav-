@@ -14,7 +14,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin: 'http://localhost:5173', // Adjust this to your frontend URL
+  origin: 'https://virtualassistance-1-frontend.onrender.com', // Adjust this to your frontend URL
   credentials: true, // Allow credentials (cookies, authorization headers, etc.)
 }))
 
