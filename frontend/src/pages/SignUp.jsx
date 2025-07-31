@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react'
-import bg from '../assets/authBg.png'
+
 import { IoEyeOff, IoEye } from "react-icons/io5";
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios';
