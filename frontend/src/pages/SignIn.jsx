@@ -38,7 +38,7 @@ const SignIn = () => {
     }
     
     return (
-        <div className='w-full h-[100vh] bg-cover flex justify-center items-center' style={{ backgroundImage: `url(${bg})` }}>
+       <div className='w-full h-[100vh] bg-cover flex justify-center items-center' style={{ backgroundImage: `url(${bg})` }}>
             <form className='w-[90%] h-[600px] max-w-[500px] bg-[black]/30 backdrop-blur shadow-lg shadow-black flex flex-col items-center justify-center gap-[20px] px-[20px]' onSubmit={handleSignIn}>
                 <h1 className='text-white text-[30px] font-semibold mb-[30px]'>Sign In to <span className='text-blue-400 '>Virtual Assistant</span></h1>
           
