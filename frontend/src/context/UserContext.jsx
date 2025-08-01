@@ -3,7 +3,7 @@ import axios from 'axios'
 export const userDataContext = createContext();
 
 const UserContext = ({children}) => {
-  const serverUrl ="https://virtualassistance-pebg.onrender.com";
+  const serverUrl ="https://virtualassistance-backend-xu9e.onrender.com";
   const [userData,setUserData]= useState(null)
   const [frontendImage, setFrontendImage] = useState(null)
     const [backendImage, setBackendImage] = useState(null)
