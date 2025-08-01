@@ -1,13 +1,15 @@
 import express from 'express';
 import dotenv from 'dotenv';
-dotenv.config();
-import connectdb from './config/db.js';
-import userRouter from './routes/user.routes.js';
-import useRouter from './routes/use.routes.js';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+import connectdb from './config/db.js';
+import userRouter from './routes/user.routes.js';
+import useRouter from './routes/use.routes.js';
+
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,18 +22,18 @@ const __dirname = path.dirname(__filename);
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin: 'https://virtualassistance-1-frontend.onrender.com', // frontend domain
+  origin: 'https://virtualassistance-1-frontend.onrender.com',
   credentials: true,
 }));
 
 // API Routes
-app.use("/api/auth", userRouter);
-app.use("/api/user", useRouter);
+app.use('/api/auth', userRouter);
+app.use('/api/user', useRouter);
 
-// 👉 Serve static files from React (Vite) dist folder
+// Serve static files from dist (for frontend)
 app.use(express.static(path.join(__dirname, 'dist')));
 
-// 👉 Catch-all route to serve React app (for React Router)
+// Catch-all route to serve frontend (React SPA)
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
